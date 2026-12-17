@@ -1,0 +1,56 @@
+media:
+  input: uploads
+  output: /uploads
+
+content:
+  - name: posts
+    label: الأخبار
+    type: collection
+    path: content/posts
+    filename: "{primary}.md"
+    view:
+      fields: [title, date, category]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: عنوان الخبر
+        type: string
+        required: true
+
+      - name: date
+        label: تاريخ النشر
+        type: date
+
+      - name: category
+        label: القسم
+        type: select
+        options:
+          values:
+            - أخبار السودان
+            - السياسة
+            - الاقتصاد
+            - الرياضة
+            - العالم
+            - الثقافة
+
+      - name: cover
+        label: صورة الخبر
+        type: image
+
+      - name: excerpt
+        label: ملخص الخبر
+        type: text
+
+      - name: body
+        label: تفاصيل الخبر
+        type: rich-text
+
+      - name: breaking
+        label: خبر عاجل
+        type: boolean
+
+settings:
+  content:
+    merge: true
